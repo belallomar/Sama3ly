@@ -13,7 +13,7 @@ from openai import AzureOpenAI
 
 def query(payload):
     API_URL = "https://api-inference.huggingface.co/models/facebook/mms-tts-eng"
-    headers = {"Authorization": "Bearer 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"}
+    headers = {"Authorization": "Bearer hf_***********************************"}
     response = requests.post(API_URL, headers=headers, json=payload)
     return response.content
 
@@ -55,7 +55,7 @@ def record_audio(filename="recording.wav", fs=44100, channels=2, silence_thresho
 
 def transcribe_audio(filename):
     API_URL = "https://api-inference.huggingface.co/models/openai/whisper-large-v3-turbo"
-    headers = {"Authorization": "Bearer hf_yrJklqWKGpzUPress your API key here"}  # Replace with your API key
+    headers = {"Authorization": "Bearer ***********************************"}"}  
 
     with open(filename, "rb") as f:
         data = f.read()
@@ -88,9 +88,9 @@ def review_answer(client, user_topic, user_answer, question):
     return review.choices[0].message.content
 
 # Configure Azure OpenAI client (replace placeholders with your credentials)
-azure_oai_endpoint = "https://belall44.openai.azure.com/openai/deployments/belall/chat/completions?api-version=2023-03-15-preview"
-azure_oai_key = "8f1c21a1dbe1459cb56fc9c2d9b5d426"
-azure_oai_deployment = "belall"
+azure_oai_endpoint = "https://*********.openai.azure.com/openai/deployments/*****/chat/***********************************"}"
+azure_oai_key = "***********************************"}"
+azure_oai_deployment = "******"
 
 client = AzureOpenAI(azure_endpoint=azure_oai_endpoint, api_key=azure_oai_key, api_version="2024-02-15-preview")
 
